@@ -1,0 +1,20 @@
+package com.clan.ropa.repository;
+
+import com.clan.ropa.model.Producto;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List; 
+
+public interface ProductoRepository extends JpaRepository<Producto, Long> {
+
+	
+    // Spring Data JPA es tan inteligente que al leer el nombre "findByCategoriaId",
+	
+    // entiende automáticamente que debe buscar en la tabla de productos
+	
+    // todos aquellos cuyo campo "categoria" tenga un "id" que coincida.
+	
+    List<Producto> findByCategoriaId(Long categoriaId);
+ // ... (dentro de la interfaz ProductoRepository)
+    List<Producto> findByCategoriaNombre(String nombreCategoria);
+
+}

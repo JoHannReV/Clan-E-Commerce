@@ -1,0 +1,33 @@
+// ... (imports)
+import org.slf4j.Logger; // Importa Logger
+import org.slf4j.LoggerFactory; // Importa LoggerFactory
+
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    @Autowired
+    private JwtTokenProvider tokenProvider;
+    @Autowired
+    private CustomUserDetailsService customUserDetailsService;
+    
+    private static final Logger logger = LoggerFactory.getLogger(JwtAuthenticationFilter.class); // Define el Logger
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
+        try {
+            String jwt = getJwtFromRequest(request);
+            if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
+                String username = tokenProvider.getUsernameFromJWT(jwt);
+                UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
+        } catch (Exception ex) {
+            // ¡AQUÍ ESTÁ EL LOG QUE NECESITAMOS!
+            logger.error("No se pudo establecer la autenticación del usuario en el contexto de seguridad", ex);
+        }
+        filterChain.doFilter(request, response);
+    }
+    // ... (el resto del archivo se queda igual)
+}

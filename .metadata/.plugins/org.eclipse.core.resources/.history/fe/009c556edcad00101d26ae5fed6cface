@@ -1,0 +1,65 @@
+package com.clan.ropa.controller;
+
+import com.clan.ropa.model.Usuario;
+import com.clan.ropa.repository.UsuarioRepository;
+import com.clan.ropa.service.EmailService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import java.util.Optional;
+import java.util.UUID;
+import com.clan.ropa.dto.LoginRequest;
+
+@RestController
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "http://localhost:5173") // Permite la conexión desde tu frontend
+public class AuthController {
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private EmailService emailService;
+
+    @PostMapping("/register")
+    public ResponseEntity<?> registrarUsuario(@RequestBody Usuario usuario) {
+        // Ciframos la contraseña antes de guardarla
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+
+        // Generamos un token de verificación único
+        usuario.setVerificationToken(UUID.randomUUID().toString());
+
+        // La cuenta empieza desactivada
+        usuario.setEnabled(false);
+
+        // Guardamos el nuevo usuario en la base de datos
+        Usuario usuarioGuardado = usuarioRepository.save(usuario);
+
+        // Enviamos el correo de verificación al email del usuario
+        emailService.sendVerificationEmail(usuarioGuardado.getEmail(), usuarioGuardado.getVerificationToken());
+
+        return ResponseEntity.ok("¡Registro exitoso! Por favor, revisa tu correo electrónico para activar tu cuenta.");
+    }
+
+    @GetMapping("/verify")
+    public ResponseEntity<?> verificarCuenta(@RequestParam String token) {
+        // Buscamos un usuario con el token proporcionado
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByVerificationToken(token);
+
+        if (usuarioOpt.isEmpty()) {
+            return ResponseEntity.badRequest().body("Token de verificación inválido o expirado.");
+        }
+
+        Usuario usuario = usuarioOpt.get();
+        usuario.setEnabled(true); // Activamos la cuenta
+        usuario.setVerificationToken(null); // Limpiamos el token para que no se pueda usar de nuevo
+        usuarioRepository.save(usuario);
+
+        return ResponseEntity.ok("¡Cuenta activada exitosamente! Ya puedes iniciar sesión.");
+    }
+}

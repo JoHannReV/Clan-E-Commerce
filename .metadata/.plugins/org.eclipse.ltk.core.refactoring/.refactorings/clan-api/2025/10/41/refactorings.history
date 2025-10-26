@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring accessors="true" comment="Delete element from project &apos;clan-api&apos;&#x0D;&#x0A;- Original project: &apos;clan-api&apos;&#x0D;&#x0A;- Original element: &apos;clan-api/src/main/java/com.clan.ropa.repository.model&apos;" description="Delete element" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.clan.ropa.repository.model" elements="1" flags="589830" id="org.eclipse.jdt.ui.delete" resources="0" stamp="1760122201391" subPackages="false" version="1.0"/>
+</session>

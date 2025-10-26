@@ -1,0 +1,89 @@
+/* Hacemos que la tarjeta sea un contenedor de posición para la etiqueta "SALE" */
+.card {
+  position: relative; 
+  background-color: #f9f9f9; /* Fondo claro para la tarjeta */
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  color: #333; /* Texto oscuro */
+  display: flex;
+  flex-direction: column; /* Alinea los elementos verticalmente */
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Sombra sutil al hacer hover */
+}
+
+/* Etiqueta de SALE */
+.sale-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--clan-red);
+  color: white;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  background-color: #eee;
+}
+
+.card-info {
+  padding: 1rem;
+  flex-grow: 1; /* Permite que este div crezca y empuje el botón hacia abajo */
+}
+
+.card-info h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  font-family: 'Poppins', sans-serif; /* Usamos Poppins para que sea más legible */
+  letter-spacing: 0;
+}
+
+.price-container {
+  margin-top: 0.5rem;
+}
+
+.current-price {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.old-price {
+  text-decoration: line-through; /* Precio tachado */
+  color: #999;
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Botón de "Agregar al Carrito" */
+.card-button {
+  width: 100%;
+  background-color: var(--clan-red);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.card-button:hover {
+  background-color: #b3001a;
+}

@@ -1,0 +1,50 @@
+package com.clan.ropa.controller;
+
+import com.clan.ropa.model.Usuario;
+import com.clan.ropa.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/users")
+@CrossOrigin(origins = "http://localhost:5173")
+public class UserController {
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    // Endpoint para actualizar el perfil del usuario logueado
+    @PutMapping("/profile")
+    public ResponseEntity<?> updateProfile(@AuthenticationPrincipal Usuario currentUser, 
+                                           @RequestBody Usuario updatedData) {
+
+        if (currentUser == null) {
+            return ResponseEntity.status(401).body("No autorizado.");
+        }
+
+        // Buscamos el usuario actual en la BD para asegurarnos de que existe
+        Usuario userToUpdate = usuarioRepository.findById(currentUser.getId())
+            .orElse(null); // O lanza una excepción si prefieres
+
+        if (userToUpdate == null) {
+             return ResponseEntity.status(404).body("Usuario no encontrado.");
+        }
+
+        // Actualizamos solo los campos permitidos (evitamos que cambie username, password o enabled aquí)
+        userToUpdate.setNombreCompleto(updatedData.getNombreCompleto());
+        userToUpdate.setEmail(updatedData.getEmail());
+        userToUpdate.setDni(updatedData.getDni());
+        userToUpdate.setDireccion(updatedData.getDireccion());
+        userToUpdate.setDepartamento(updatedData.getDepartamento());
+        userToUpdate.setProvincia(updatedData.getProvincia());
+        userToUpdate.setDistrito(updatedData.getDistrito());
+
+        // Guardamos los cambios en la base de datos
+        Usuario savedUser = usuarioRepository.save(userToUpdate);
+        savedUser.setPassword(null); // Nunca devolver la contraseña
+
+        return ResponseEntity.ok(savedUser); // Devolvemos el usuario actualizado
+    }
+}

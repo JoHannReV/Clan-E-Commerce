@@ -1,0 +1,14 @@
+package com.clan.ropa.repository;
+
+import com.clan.ropa.model.Producto;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface ProductoRepository extends JpaRepository<Producto, Long> {
+
+    // Por ID de categoría
+    List<Producto> findByCategoriaId(Long categoriaId);
+
+    // Por nombre de categoría (ignorando may/min)
+    List<Producto> findByCategoriaNombreIgnoreCase(String nombreCategoria);
+}

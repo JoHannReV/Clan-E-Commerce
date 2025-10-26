@@ -1,0 +1,23 @@
+// ... (imports, incluyendo VarianteProducto)
+import com.clan.ropa.model.VarianteProducto;
+import com.clan.ropa.service.ProductoService; // Asegúrate de que el servicio se importe
+
+@RestController
+@RequestMapping("/api/productos")
+public class ProductoController {
+
+    @Autowired
+    private ProductoService productoService;
+
+    // ... (tus otros endpoints GET, POST para productos madre) ...
+
+    // ¡NUEVO ENDPOINT PARA AÑADIR UNA VARIANTE A UN PRODUCTO!
+    @PostMapping("/{productoId}/variantes")
+    public ResponseEntity<VarianteProducto> addVariante(
+            @PathVariable Long productoId,
+            @RequestBody VarianteProducto variante) {
+
+        VarianteProducto nuevaVariante = productoService.addVarianteToProducto(productoId, variante);
+        return ResponseEntity.ok(nuevaVariante);
+    }
+}

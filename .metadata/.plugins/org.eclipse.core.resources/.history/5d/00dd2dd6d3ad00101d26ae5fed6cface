@@ -1,0 +1,5 @@
+package com.clan.ropa.model;
+
+public class Usuario {
+
+}

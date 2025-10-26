@@ -1,0 +1,21 @@
+package com.clan.ropa.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.math.BigDecimal;
+
+
+@Data
+@Entity
+@Table(name = "pedido_items")
+public class PedidoItem {
+    // ... (id, cantidad, precioUnitario)
+
+    @ManyToOne @JoinColumn(name = "pedido_id")
+    private Pedido pedido;
+
+    // ¡CAMBIO IMPORTANTE!
+    @ManyToOne
+    @JoinColumn(name = "variante_id")
+    private VarianteProducto variante; // Antes era 'producto'
+}

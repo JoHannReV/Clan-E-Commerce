@@ -1,0 +1,40 @@
+package com.clan.ropa.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.Data;
+
+public class Usuario {
+
+	@Data
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String username;
+
+    @Column(nullable = false, length = 255)
+    private String password;
+
+    // --- NUEVOS CAMPOS ---
+    @Column(nullable = false, unique = true, length = 100)
+    private String email;
+
+    private String nombreCompleto;
+    private String dni;
+    private String direccion;
+    private String departamento;
+    private String distrito;
+
+    private String verificationToken;
+
+    private boolean enabled = false;
+
+	public void setVerificationToken(String string) {
+		// TODO Auto-generated method stub
+		
+	}
+}

@@ -1,0 +1,91 @@
+package com.clan.ropa.controller;
+
+import com.clan.ropa.dto.LoginRequest;
+import com.clan.ropa.model.Usuario;
+import com.clan.ropa.repository.UsuarioRepository;
+import com.clan.ropa.service.EmailService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus; 
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "http://localhost:5173")
+public class AuthController {
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private EmailService emailService;
+
+    @PostMapping("/register")
+    public ResponseEntity<?> registrarUsuario(@RequestBody Usuario usuario) {
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+        usuario.setVerificationToken(UUID.randomUUID().toString());
+        usuario.setEnabled(false);
+        
+        Usuario usuarioGuardado = usuarioRepository.save(usuario);
+
+        emailService.sendVerificationEmail(usuarioGuardado.getEmail(), usuarioGuardado.getVerificationToken());
+
+        return ResponseEntity.ok("¡Registro exitoso! Por favor, revisa tu correo electrónico para activar tu cuenta.");
+    }
+    
+    @PostMapping("/login")
+    public ResponseEntity<?> iniciarSesion(@RequestBody LoginRequest loginRequest) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByUsername(loginRequest.getUsername());
+
+        // 1. Verifica si el usuario existe y si la contraseña es correcta
+        if (usuarioOpt.isEmpty() || !passwordEncoder.matches(loginRequest.getPassword(), usuarioOpt.get().getPassword())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuario o contraseña incorrectos.");
+        }
+
+        Usuario usuario = usuarioOpt.get();
+
+        // 2. Verifica si la cuenta está activada
+        if (!usuario.isEnabled()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Tu cuenta no ha sido activada. Por favor, revisa tu correo electrónico.");
+        }
+
+        // 3. Si todo está bien, crea la autenticación
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        loginRequest.getUsername(),
+                        loginRequest.getPassword()
+                )
+        );
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        // 4. Genera el token JWT
+        String token = tokenProvider.generateToken(authentication);
+
+        // 5. Devuelve el token y los datos del usuario
+        usuario.setPassword(null);
+        return ResponseEntity.ok(new JwtAuthResponse(token, usuario));
+    }
+
+    @GetMapping("/verify")
+    public ResponseEntity<?> verificarCuenta(@RequestParam String token) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByVerificationToken(token);
+
+        if (usuarioOpt.isEmpty()) {
+            return ResponseEntity.badRequest().body("Token de verificación inválido o expirado.");
+        }
+
+        Usuario usuario = usuarioOpt.get();
+        usuario.setEnabled(true);
+        usuario.setVerificationToken(null);
+        usuarioRepository.save(usuario);
+
+        return ResponseEntity.ok("¡Cuenta activada exitosamente! Ya puedes iniciar sesión.");
+    }
+}

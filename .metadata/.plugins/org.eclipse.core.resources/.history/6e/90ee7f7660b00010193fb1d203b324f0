@@ -1,0 +1,5 @@
+package com.clan.ropa.service;
+
+public class CustomUserDetailsService {
+
+}

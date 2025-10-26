@@ -1,0 +1,58 @@
+package com.clan.ropa.service;
+
+import com.clan.ropa.model.Producto;
+
+import com.clan.ropa.repository.ProductoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ProductoService {
+
+    // 2. @Autowired: Inyección de Dependencias.
+    // Le pedimos a Spring que nos "inyecte" (nos pase) una instancia del ProductoRepository que creamos antes.
+    // Así, nuestro servicio puede usarlo para hablar con la base de datos.
+    @Autowired
+    private ProductoRepository productoRepository;
+
+    // --- MÉTODOS CRUD ---
+
+    // CREATE: Método para obtener una lista de todos los productos.
+    public List<Producto> obtenerTodosLosProductos(Optional<Long> categoriaId) {
+        if (categoriaId.isPresent()) {
+            // Si nos dieron un ID de categoría, usamos el nuevo método del repositorio.
+            return productoRepository.findByCategoriaId(categoriaId.get());
+        } else {
+            // Si no nos dieron ningún ID, devolvemos todos los productos como antes.
+            return productoRepository.findAll();
+        }
+    }
+
+    // READ: Método para obtener un producto específico por su ID.
+    // Usamos Optional para manejar de forma segura el caso de que no se encuentre el producto.
+    public Optional<Producto> obtenerProductoPorId(Long id) {
+        return productoRepository.findById(id);
+    }
+
+    // CREATE / UPDATE: Método para guardar un producto nuevo o actualizar uno existente.
+    // El método save() de JpaRepository es inteligente: si el objeto no tiene ID, lo crea.
+    // Si ya tiene un ID, lo actualiza.
+    public Producto guardarProducto(Producto producto) {
+        // Aquí podríamos añadir lógica de negocio. Por ejemplo:
+        // if (producto.getPrecio() < 0) { throw new Exception("El precio no puede ser negativo"); }
+        return productoRepository.save(producto);
+    }
+
+    // DELETE: Método para eliminar un producto por su ID.
+    public void eliminarProducto(Long id) {
+        productoRepository.deleteById(id);
+    }
+    
+ // ... (dentro de la clase ProductoService)
+    public List<Producto> obtenerProductosPorCategoria(String nombreCategoria) {
+        return productoRepository.findByCategoriaNombre(nombreCategoria);
+    }
+}

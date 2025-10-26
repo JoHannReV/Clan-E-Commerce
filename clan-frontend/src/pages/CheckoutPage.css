@@ -1,0 +1,203 @@
+.checkout-container { margin-top: 2rem; }
+.checkout-container h1 { color: #111; }
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.checkout-form-container h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+.checkout-form input, .checkout-form select {
+  width: 100%;
+  padding: 0.9rem;
+  margin-bottom: 1rem;
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #333;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+/* Estilos para el selector de Método de Entrega */
+.delivery-method .radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.delivery-method label {
+  display: block;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.delivery-method label.selected {
+  border-color: var(--clan-red);
+  background-color: #ffebee; /* Un rojo muy suave */
+}
+.delivery-method input[type="radio"] {
+  margin-right: 0.5rem;
+}
+
+/* Grid para detalles de pago */
+.payment-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.order-summary-container {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  height: fit-content;
+  color: #333;
+}
+.order-summary-container h3 {
+  margin-top: 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1rem;
+  color: #111;
+}
+.summary-items { max-height: 400px; overflow-y: auto; }
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+.summary-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+.summary-item-info { display: flex; flex-direction: column; flex-grow: 1; font-size: 0.9rem;}
+.summary-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+.border-top { border-top: 1px solid #ddd; }
+
+.finalize-btn {
+  background-color: var(--clan-red);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 5px;
+  margin-top: 1rem;
+  display: flex; /* Para centrar el spinner */
+  justify-content: center;
+  align-items: center;
+  min-height: 58px; /* Altura fija para evitar saltos al cargar */
+}
+.finalize-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Spinner de carga */
+.loading-spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-left-color: #fff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.checkout-error {
+  color: #e60023;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+/* --- Estilos para Métodos de Pago Guardados --- */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.radio-card {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.radio-card.selected {
+  border-color: var(--clan-red);
+  background-color: #ffebee;
+}
+
+.radio-card input[type="radio"] {
+  width: auto; /* Anula el 100% de ancho */
+  margin-right: 1rem;
+  margin-bottom: 0; /* Anula el margen inferior */
+}
+
+.card-details {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 500;
+}
+
+.card-logo {
+  font-size: 2rem;
+  color: #0d47a1;
+}
+
+.card-details span:last-child {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.new-card-form {
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.save-card-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.save-card-check input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+.save-card-check label {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0; /* Anula márgenes de p */
+}

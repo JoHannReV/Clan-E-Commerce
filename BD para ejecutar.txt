@@ -1,0 +1,42 @@
+-- Creamos la base de datos si no existe, para evitar errores.
+CREATE DATABASE IF NOT EXISTS ClanRopa;
+
+-- Le decimos a MySQL que use esta base de datos para los siguientes comandos.
+USE ClanRopa;
+
+-- Creación de la tabla para los usuarios
+-- Aquí se guardará la información para el login.
+CREATE TABLE IF NOT EXISTS usuarios (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+-- Creación de la tabla para las categorías
+-- Nos permite organizar y filtrar los productos.
+CREATE TABLE IF NOT EXISTS categorias (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- Creación de la tabla principal para los productos
+-- Contiene toda la información de cada artículo de la tienda.
+CREATE TABLE IF NOT EXISTS productos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(20) NOT NULL UNIQUE,
+    nombre VARCHAR(255) NOT NULL,
+    descripcion TEXT,
+    precio DECIMAL(10, 2) NOT NULL,
+    stock INT NOT NULL,
+    color VARCHAR(50),
+    talla VARCHAR(20),
+    diseno VARCHAR(100),
+    imagen_url VARCHAR(255),
+    estado VARCHAR(20) DEFAULT 'Activo',
+    
+    -- Columna para la clave foránea que conecta con la tabla 'categorias'.
+    categoria_id BIGINT,
+    
+    -- Definimos formalmente la relación entre 'productos' y 'categorias'.
+    FOREIGN KEY (categoria_id) REFERENCES categorias(id)
+);

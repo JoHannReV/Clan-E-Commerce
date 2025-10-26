@@ -1,0 +1,54 @@
+.category-card {
+  position: relative;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+  transform: scale(1.03);
+}
+
+.category-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.category-card-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.category-card-content h2 {
+  font-size: 2rem;
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+}
+
+.category-card-content button {
+  background: var(--clan-red); /* ¡AQUÍ VA EL ROJO! */
+  color: white; /* Texto blanco para que contraste */
+  border: none;
+  padding: 0.6rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.category-card:hover button {
+  background-color: #b3001a; /* Un rojo un poco más oscuro al hacer hover */
+}

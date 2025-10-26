@@ -1,0 +1,5 @@
+package com.clan.ropa.repository;
+
+public class PedidoRepository {
+
+}

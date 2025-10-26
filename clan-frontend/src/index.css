@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+:root {
+  --clan-red: #E60023; 
+  /* --clan-dark-bg: #121212; // Ya no necesitamos esta variable si el fondo es blanco */
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif; 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FFFFFF; /* ¡FONDO BLANCO! */
+  color: #333; /* Color de texto por defecto ahora es oscuro para contrastar */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1.5px; /* Pequeño detalle de diseño profesional */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}

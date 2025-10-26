@@ -1,0 +1,61 @@
+package com.clan.ropa.service;
+
+import com.clan.ropa.model.Pedido;
+import com.clan.ropa.model.PedidoItem;
+import com.clan.ropa.model.Usuario;
+import com.clan.ropa.model.VarianteProducto; // Importa VarianteProducto
+import com.clan.ropa.repository.PedidoRepository;
+import com.clan.ropa.repository.VarianteProductoRepository; // Usa el nuevo repositorio
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class PedidoService {
+
+    @Autowired
+    private PedidoRepository pedidoRepository;
+    
+    @Autowired
+    private VarianteProductoRepository varianteRepository; // ¡Usa el repo de Variantes!
+
+    @Transactional
+    public Pedido crearPedido(Pedido pedido, Usuario usuario) {
+        pedido.setUsuario(usuario);
+        pedido.setFechaPedido(LocalDateTime.now());
+        pedido.setEstado("Pendiente");
+
+        // Asociamos cada item con el pedido y la VARIANTE real
+        for (PedidoItem item : pedido.getItems()) {
+            
+            // 1. Obtenemos el ID de la variante que el frontend nos envió
+            Long varianteId = item.getVariante().getId(); 
+            
+            // 2. Buscamos esa variante en la base de datos
+            VarianteProducto variante = varianteRepository.findById(varianteId)
+                    .orElseThrow(() -> new RuntimeException("Variante de producto no encontrada: " + varianteId));
+
+            // 3. Verificamos el stock
+            if (variante.getStock() < item.getCantidad()) {
+                throw new RuntimeException("Stock insuficiente para " + variante.getId() + ". Stock disponible: " + variante.getStock());
+            }
+
+            // 4. Descontamos el stock
+            variante.setStock(variante.getStock() - item.getCantidad());
+            varianteRepository.save(variante); // Guardamos la variante actualizada
+
+            // 5. Vinculamos el item con la variante y el pedido
+            item.setVariante(variante); // Corregido de setProducto a setVariante
+            item.setPedido(pedido);
+        }
+        
+        return pedidoRepository.save(pedido);
+    }
+
+    public List<Pedido> obtenerPedidosPorUsuario(Long usuarioId) {
+        return pedidoRepository.findByUsuarioIdOrderByFechaPedidoDesc(usuarioId);
+    }
+}

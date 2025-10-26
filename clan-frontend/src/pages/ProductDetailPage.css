@@ -1,0 +1,190 @@
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* La imagen es un poco más grande que la info */
+  gap: 4rem; /* Más espacio para que respire */
+  margin-top: 2rem;
+}
+
+.product-image-gallery img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.product-info-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-sku {
+  font-size: 0.9rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.product-info-details h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.1;
+  color: #111;
+}
+
+.product-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.selector-section {
+  margin-bottom: 1.5rem;
+}
+
+.selector-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #555;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.size-selector {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.size-option {
+  border: 1px solid #ccc;
+  background-color: white;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  min-width: 50px;
+  text-align: center;
+}
+
+.size-option.selected {
+  background-color: #333;
+  color: white;
+  border-color: #333;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  width: fit-content;
+}
+
+.quantity-selector button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.quantity-selector span {
+  padding: 0.5rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-left: 1px solid #ccc;
+  border-right: 1px solid #ccc;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column; /* Un botón encima del otro */
+  gap: 0.8rem;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+  border: 2px solid transparent;
+}
+
+.action-btn.primary {
+  background-color: var(--clan-red);
+  color: white;
+  border-color: var(--clan-red);
+}
+.action-btn.primary:hover {
+  background-color: #b3001a;
+  border-color: #b3001a;
+}
+
+.action-btn.secondary {
+  background-color: white;
+  color: #333;
+  border-color: #ccc;
+}
+.action-btn.secondary:hover {
+  background-color: #f0f0f0;
+  border-color: #aaa;
+}
+
+.product-description {
+  color: #666;
+  line-height: 1.7;
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+}
+
+/* --- RESPONSIVIDAD PARA CELULARES --- */
+@media (max-width: 768px) {
+  .product-detail-layout {
+    grid-template-columns: 1fr; /* Una sola columna en pantallas pequeñas */
+  }
+  .product-info-details h1 {
+    font-size: 2.5rem;
+  }
+  .action-buttons {
+      flex-direction: row; /* En celular, los botones van uno al lado del otro */
+  }
+}/* --- ESTILOS PARA PRODUCTOS RELACIONADOS --- */
+.related-products-section {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #eee;
+}
+
+.related-products-section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #111;
+}
+
+.related-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 productos por fila */
+  gap: 1.5rem;
+}
+
+/* Hacemos responsiva la cuadrícula de relacionados */
+@media (max-width: 992px) {
+  .related-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .related-product-grid {
+    grid-template-columns: 1fr;
+  }
+}

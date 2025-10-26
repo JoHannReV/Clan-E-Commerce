@@ -1,0 +1,50 @@
+package com.clan.ropa.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType; 
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany; 
+import jakarta.persistence.Table;
+import lombok.Data;
+
+import java.util.List; 
+
+@Data
+@Entity
+@Table(name = "usuarios")
+public class Usuario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String username;
+
+    @Column(nullable = false, length = 255)
+    private String password;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String email;
+
+    private String nombreCompleto;
+    private String dni;
+    private String direccion;
+    private String departamento;
+    private String provincia; // <-- ¡EL CAMPO QUE FALTABA O ESTABA MAL!
+    private String distrito;
+
+    private String verificationToken;
+
+    private boolean enabled = false;
+
+    // Relaciones inversas (importante para JPA, aunque no las uses directamente ahora)
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
+    private List<Pedido> pedidos;
+
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
+    private List<MetodoPago> metodosPago;
+}

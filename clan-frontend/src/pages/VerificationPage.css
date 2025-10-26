@@ -1,0 +1,15 @@
+.verification-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+}
+.success-message { color: #28a745; }
+.error-message { color: var(--clan-red); }
+.back-to-login-btn {
+  margin-top: 1rem;
+  color: var(--clan-red);
+  text-decoration: underline;
+}

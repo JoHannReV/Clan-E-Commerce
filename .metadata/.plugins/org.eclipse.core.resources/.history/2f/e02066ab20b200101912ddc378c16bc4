@@ -1,0 +1,79 @@
+package com.clan.ropa.controller;
+
+import com.clan.ropa.model.Producto;
+import com.clan.ropa.model.VarianteProducto;
+import com.clan.ropa.service.ProductoService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/productos")
+public class ProductoController {
+
+    @Autowired
+    private ProductoService productoService;
+
+    // --- ENDPOINTS PARA EL PRODUCTO "MADRE" ---
+
+    @PostMapping
+    public Producto crearProducto(@RequestBody Producto producto) {
+        // Crea el producto "madre" (nombre, descripción, categoría)
+        return productoService.guardarProducto(producto);
+    }
+
+    @GetMapping
+    public List<Producto> obtenerTodosLosProductos(@RequestParam Optional<Long> categoriaId) {
+        // Obtiene todos los productos "madre", filtrados opcionalmente por ID de categoría
+        return productoService.obtenerTodosLosProductos(categoriaId);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Producto> obtenerProductoPorId(@PathVariable Long id) {
+        // Obtiene un producto "madre" (que ahora incluye su lista de variantes)
+        return productoService.obtenerProductoPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Producto> actualizarProducto(@PathVariable Long id, @RequestBody Producto productoDetalles) {
+        // Actualiza la información general del producto "madre"
+        return productoService.obtenerProductoPorId(id)
+                .map(productoExistente -> {
+                    productoExistente.setNombre(productoDetalles.getNombre());
+                    productoExistente.setDescripcion(productoDetalles.getDescripcion());
+                    productoExistente.setCodigo(productoDetalles.getCodigo());
+                    productoExistente.setDiseno(productoDetalles.getDiseno());
+                    productoExistente.setCategoria(productoDetalles.getCategoria());
+                    // Nota: 'precio', 'stock', 'talla', 'color' ya no se actualizan aquí
+                    Producto productoActualizado = productoService.guardarProducto(productoExistente);
+                    return ResponseEntity.ok(productoActualizado);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminarProducto(@PathVariable Long id) {
+        // Elimina el producto "madre" y (gracias a Cascade) todas sus variantes
+        return productoService.obtenerProductoPorId(id)
+                .map(producto -> {
+                    productoService.eliminarProducto(id);
+                    return ResponseEntity.ok().build();
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+    
+    // --- ENDPOINT PARA LAS "VARIANTES" ---
+
+    @PostMapping("/{productoId}/variantes")
+    public ResponseEntity<VarianteProducto> addVariante(@PathVariable Long productoId,
+                                                       @RequestBody VarianteProducto variante) {
+        // Añade una nueva variante (talla/color/stock/precio) a un producto "madre" existente
+        VarianteProducto nuevaVariante = productoService.addVarianteToProducto(productoId, variante);
+        return ResponseEntity.ok(nuevaVariante);
+    }
+}

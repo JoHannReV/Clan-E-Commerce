@@ -1,0 +1,5 @@
+package com.clan.ropa.controller;
+
+public class AuthController {
+
+}

@@ -1,0 +1,45 @@
+package com.clan.ropa.service;
+
+import com.clan.ropa.model.Pedido;
+import com.clan.ropa.model.PedidoItem;
+import com.clan.ropa.model.Producto;
+import com.clan.ropa.model.Usuario;
+import com.clan.ropa.repository.PedidoRepository;
+import com.clan.ropa.repository.ProductoRepository;
+import com.clan.ropa.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional; // Importa @Transactional
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class PedidoService {
+
+    @Autowired
+    private PedidoRepository pedidoRepository;
+    @Autowired
+    private ProductoRepository productoRepository; // Necesario para asociar el producto
+
+    @Transactional // Asegura que toda la operación sea atómica
+    public Pedido crearPedido(Pedido pedido, Usuario usuario) {
+        pedido.setUsuario(usuario);
+        pedido.setFechaPedido(LocalDateTime.now());
+        pedido.setEstado("Pendiente"); // Estado inicial
+
+        // Asociamos cada item con el pedido y el producto real
+        for (PedidoItem item : pedido.getItems()) {
+            Producto producto = productoRepository.findById(item.getProducto().getId())
+                    .orElseThrow(() -> new RuntimeException("Producto no encontrado: " + item.getProducto().getId()));
+            item.setProducto(producto);
+            item.setPedido(pedido); // Vincula el item al pedido principal
+        }
+        
+        return pedidoRepository.save(pedido);
+    }
+
+    public List<Pedido> obtenerPedidosPorUsuario(Long usuarioId) {
+        return pedidoRepository.findByUsuarioIdOrderByFechaPedidoDesc(usuarioId);
+    }
+}
